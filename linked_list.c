@@ -42,14 +42,25 @@ Node* delete_value(Node* head, int value) {
 	return head;
 }
 
+Node* insert_after(Node* head, int target, int n) {
+	Node* cur = find_node(head, target);
+	if (cur != NULL) {
+		Node* newNode = malloc(sizeof(Node));
+		newNode->data = n;
+		newNode->link = cur->link;
+		cur->link = newNode;
+	}
+	return head;
+}
+
 int main() {
 	Node* p = NULL;
 	p = insert_front(p, 10);
 	p = insert_front(p, 20);
 	p = insert_front(p, 30);
-	p = delete_value(p, 20);
-	p = delete_value(p, 30);
-	p = delete_value(p, 99);
+	p = insert_after(p, 20, 15);
+	p = insert_after(p, 10, 5);  
+	p = insert_after(p, 99, 1);    
 
 	Node* cur = p;
 	while (cur != NULL) {
