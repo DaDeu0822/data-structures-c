@@ -37,7 +37,6 @@ Node* delete_value(Node* head, int value) {
 		}
 		prev->link = cur->link;
 		free(cur);
-		return head;
 	}
 	return head;
 }
@@ -53,14 +52,34 @@ Node* insert_after(Node* head, int target, int n) {
 	return head;
 }
 
+Node* insert_at(Node* head, int pos, int n) {
+	if (pos < 1) {
+		return head;
+	}
+	if (pos == 1) {
+		return insert_front(head, n);
+	}
+	Node* cur = head;
+	for (int i = 1; i < pos - 1 && cur != NULL; i++) {
+		cur = cur->link;
+	}
+	if (cur != NULL) {
+		Node* newNode = malloc(sizeof(Node));
+		newNode->data = n;
+		newNode->link = cur->link;
+		cur->link = newNode;
+	}
+	return head;
+}
+
 int main() {
 	Node* p = NULL;
 	p = insert_front(p, 10);
 	p = insert_front(p, 20);
 	p = insert_front(p, 30);
-	p = insert_after(p, 20, 15);
-	p = insert_after(p, 10, 5);  
-	p = insert_after(p, 99, 1);    
+	p = insert_at(p, 1, 40);
+	p = insert_at(p, 3, 25);  
+	p = insert_at(p, 99, 1);    
 
 	Node* cur = p;
 	while (cur != NULL) {
